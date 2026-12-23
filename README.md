@@ -109,6 +109,12 @@
 
 拿到 `lineId` 与站点 `order`/`sId`/坐标后，可继续调用 `bus_get_line_detail`、`bus_get_line_realtime` 或 `bus_list_line_buses`。
 
+### 4. 配套调用 Skill
+
+仓库内置了调用本插件的 DSH Skill：[skills/chelaile-transit/SKILL.md](skills/chelaile-transit/SKILL.md)。它只编排 `mcp__chelaile__*` 工具（按需加载、选方向、查实时车辆/ETA、解析首站发车预测、换乘规划与回答边界），不直接访问上游接口，也不包含独立脚本。
+
+将 `skills/chelaile-transit/` 目录复制到 `~/.dsh/skills/chelaile-transit/` 后，DSH 技能目录会出现 `chelaile-transit`。用户询问公交/地铁查询时，Agent 会加载该 Skill 并调用本插件；插件或连接器未启用时，Skill 会提示先启用，而不会伪造数据。
+
 ## 许可证与署名
 
 插件本体与本地补丁采用 **MIT**，见 [LICENSE](LICENSE)。
