@@ -4,13 +4,29 @@
       config:
         serverName: chelaile
         transport: stdio
-        # Launch the vendored chelaile-mcp-server 1.1.0 with the local
-        # timetable normalisation fix (see server/UPSTREAM_PATCH.md).
+        # Launch the bundled, locally patched server with plain-string config.
+        # Do NOT use a Loader !!js expression here: DSH 0.3.0-rc.4's Connectors
+        # page treats any row whose config contains an expression as unreadable.
+        # This small Node launcher finds the copy installed in the DSH profile,
+        # so the same package works on any machine/profile without a hard-coded
+        # absolute path and remains editable in Connectors.
         command: node
         args:
-          # Resolve from the profile that installed this npm bundle, so the
-          # package works on any machine/profile instead of a hard-coded path.
-          - !!js "(process.env.DSH_PROFILE_DIR || ((process.env.DSH_HOME || ((process.env.USERPROFILE || process.env.HOME) + '/.dsh')) + '/profiles/' + (process.env.DSH_PROFILE || 'desktop'))) + '/node_modules/dsh-chelaile-transit/server/dist/index.js'"
+          - '--input-type=module'
+          - '--eval'
+          - >-
+            import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import {pathToFileURL} from 'node:url';
+            const rel=path.join('node_modules','dsh-chelaile-transit','server','dist','index.js');
+            const home=process.env.DSH_HOME||path.join(os.homedir(),'.dsh');
+            const roots=[];
+            if(process.env.DSH_PROFILE_DIR)roots.push(process.env.DSH_PROFILE_DIR);
+            if(process.env.DSH_PROFILE)roots.push(path.join(home,'profiles',process.env.DSH_PROFILE));
+            roots.push(path.join(home,'profiles','desktop'));
+            try{for(const n of fs.readdirSync(path.join(home,'profiles')))roots.push(path.join(home,'profiles',n));}catch{}
+            let entry;
+            for(const r of [...new Set(roots)]){const p=path.join(r,rel);if(fs.existsSync(p)){entry=p;break;}}
+            if(!entry)throw new Error('dsh-chelaile-transit is not installed in a DSH profile under '+path.join(home,'profiles'));
+            await import(pathToFileURL(entry).href);
         startupTimeoutMs: 60000
         toolCallTimeoutMs: 60000
         toolLoading: on-demand

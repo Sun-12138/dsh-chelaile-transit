@@ -25,7 +25,9 @@
 1. **插件 → 已安装**：显示插件“公交地铁查询”。
 2. **插件 → 连接器 → 自定义 MCP 服务器**：显示服务器 **公交地铁查询**（`serverName: chelaile`），带与本插件相同的蓝色公交图标。
 
-> `cordis.patch.yml` 通过 Loader 表达式从当前 profile 的 `node_modules/dsh-chelaile-transit/server/dist/index.js` 解析服务器入口，不写死本机绝对路径；npm 安装、其他机器或其他 profile 均可直接启动。
+> `cordis.patch.yml` 的 `args` 全部是普通字符串：用 `node --input-type=module --eval` 运行一段内联引导代码，在运行中的 DSH profile 下查找已安装包的 `server/dist/index.js` 并导入。它不写死本机绝对路径，也不含 `!!js` 表达式，因此可跨机器/profile 启动，并能被 DSH 连接器页面识别、编辑、测试连接和开关。
+>
+> **不要在该 MCP 行的 `config` 中加入 `!!js` 表达式。** DSH `0.3.0-rc.4` 会把含表达式的行显示为“无法识别的条目”，即使 MCP 进程本身仍能启动。
 
 ## 配置说明
 
@@ -35,7 +37,7 @@
 | --- | --- | --- |
 | `serverName` | `chelaile` | 工具命名空间；仅允许 `[A-Za-z0-9_-]`，决定 `mcp__chelaile__*` 前缀 |
 | `transport` | `stdio` | 由 DSH MCP 管理器以标准输入输出启动本地子进程 |
-| `command` / `args` | `node` + `server/dist/index.js` 绝对路径 | 启动本地修复版 MCP 服务器 |
+| `command` / `args` | `node` + `--input-type=module --eval` 普通字符串 | 在 profile 的 `node_modules/dsh-chelaile-transit` 定位并启动修复版 MCP 服务器；不含 `!!js` 表达式 |
 | `startupTimeoutMs` | `60000` | 启动、连接与初始工具同步的超时时间（毫秒） |
 | `toolCallTimeoutMs` | `60000` | 单次 MCP 工具调用超时（毫秒） |
 | `toolLoading` | `on-demand` | 工具按需加载，避免 15 个长描述定义反复占用上下文 |
