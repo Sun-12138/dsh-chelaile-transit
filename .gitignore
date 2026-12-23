@@ -1,0 +1,5 @@
+node_modules/
+dsh-ui-patches/backup/
+*.log
+.DS_Store
+Thumbs.db

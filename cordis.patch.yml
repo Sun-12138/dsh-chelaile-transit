@@ -1,0 +1,14 @@
+- insert:
+    - id: chelaile-transit
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: chelaile
+        transport: stdio
+        # Launch the vendored chelaile-mcp-server 1.1.0 with the local
+        # timetable normalisation fix (see server/UPSTREAM_PATCH.md).
+        command: node
+        args:
+          - 'C:/Users/Administrator/Documents/deepseek-harness/default-workspace/dsh-chelaile-transit/server/dist/index.js'
+        startupTimeoutMs: 60000
+        toolCallTimeoutMs: 60000
+        toolLoading: on-demand
