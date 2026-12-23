@@ -29,6 +29,16 @@
 >
 > **不要在该 MCP 行的 `config` 中加入 `!!js` 表达式。** DSH `0.3.0-rc.4` 会把含表达式的行显示为“无法识别的条目”，即使 MCP 进程本身仍能启动。
 
+### 连接器名称、说明与图标
+
+DSH `0.3.0-rc.4` 原生连接器页只渲染 `serverName`、`stdio` 的 `command` 和默认图标，没有自定义标题/描述/图标字段。本插件从 `1.0.12` 起内置一个标准 DSH 浏览器客户端模块 `client.js`：插件启用后它会自动加载，只在页面运行时装饰 `data-custom-server="chelaile"` 这一行，把显示改为：
+
+- 名称：**公交地铁查询**
+- 说明：**在对话中使用公交地铁查询线路、站点、实时车辆与到站预测、首站发车预测和换乘方案。**
+- 图标：本插件的蓝色公交车 SVG
+
+该模块只操作自己这一行的 DOM，不修改 `app.asar`、DSH 安装文件或其他连接器，也不依赖 `dsh-ui-patches/` 旧脚本。更新插件后如页面尚未加载新客户端模块，刷新或重启 DSH 一次即可。
+
 ## 配置说明
 
 本插件没有独立设置页，配置由包内 `cordis.patch.yml` 写入；连接器行上的齿轮可查看/编辑由 MCP 管理器托管的字段。通常无需修改：
@@ -122,4 +132,4 @@
 
 插件本体与本地补丁采用 **MIT**，见 [LICENSE](LICENSE)。
 
-`server/` 内的 `chelaile-mcp-server@1.1.0` 来自上游 [PeanutSplash/chelaile-mcp](https://github.com/PeanutSplash/chelaile-mcp)，其 MIT 许可与版权声明保留在 [server/LICENSE](server/LICENSE)（Copyright (c) 2026 Jan Liu）。`dsh-ui-patches/backup/` 保存的是本机 DSH 原版前端文件，仅用于恢复，相关权利归 DeepSeekRuntime/DSH 原作者所有。
+`server/` 内的 `chelaile-mcp-server@1.1.0` 来自上游 [PeanutSplash/chelaile-mcp](https://github.com/PeanutSplash/chelaile-mcp)，其 MIT 许可与版权声明保留在 [server/LICENSE](server/LICENSE)（Copyright (c) 2026 Jan Liu）。

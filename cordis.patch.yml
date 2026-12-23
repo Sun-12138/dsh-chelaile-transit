@@ -1,4 +1,8 @@
 - insert:
+    # Host face of this package. It activates the browser client module that
+    # brands the connector row at runtime, without modifying DSH's app.asar.
+    - id: chelaile-transit-branding
+      name: dsh-chelaile-transit
     - id: chelaile-transit
       name: '@deepseek-ai/dsh-mcp-manager/server'
       config:
