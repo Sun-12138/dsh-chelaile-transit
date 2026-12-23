@@ -8,7 +8,9 @@
         # timetable normalisation fix (see server/UPSTREAM_PATCH.md).
         command: node
         args:
-          - 'C:/Users/Administrator/Documents/deepseek-harness/default-workspace/dsh-chelaile-transit/server/dist/index.js'
+          # Resolve from the profile that installed this npm bundle, so the
+          # package works on any machine/profile instead of a hard-coded path.
+          - !!js "(process.env.DSH_PROFILE_DIR || ((process.env.DSH_HOME || ((process.env.USERPROFILE || process.env.HOME) + '/.dsh')) + '/profiles/' + (process.env.DSH_PROFILE || 'desktop'))) + '/node_modules/dsh-chelaile-transit/server/dist/index.js'"
         startupTimeoutMs: 60000
         toolCallTimeoutMs: 60000
         toolLoading: on-demand

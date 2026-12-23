@@ -16,15 +16,16 @@
 
 - **DSH 版本**：`engines.dsh: ^0.3.0-rc.4`，已在 **0.3.0-rc.4** 实测。
 - **运行环境**：Node.js ≥ 18，可访问车来了上游接口的网络。
-- **安装方式**：本插件是本地配置型 bundle（`private: true`）。在 DSH 打开 **插件 → 添加插件 → 本地目录**，选择本目录即可；当前机器已安装并启用到 `desktop` profile。
-- **无需额外安装**：MCP 服务器与运行依赖 `@modelcontextprotocol/sdk`、`zod` 均随插件目录提供，不需要 `npx`，也不需要 API Key 或账号。
+- **npm 安装（推荐）**：公共包名 `dsh-chelaile-transit`。在 DSH 打开 **插件 → 添加插件**，输入包名 `dsh-chelaile-transit`；或在终端运行 `dsh plugin --profile <profile> add dsh-chelaile-transit`。DSH 安装 npm 版本后，后续提升 npm 版本即可参与更新检测/提醒。
+- **从源码安装（开发）**：在 DSH 打开 **插件 → 添加插件 → 本地目录**，选择本目录；当前开发机的 `desktop` profile 仍链接本目录以便修改和测试。
+- **依赖与密钥**：MCP 服务器与运行依赖 `@modelcontextprotocol/sdk`、`zod` 由 npm/DSH 安装；不需要 `npx` 下载上游 MCP 包，也不需要 API Key 或账号。
 
 启用后可看到两个入口：
 
 1. **插件 → 已安装**：显示插件“公交地铁查询”。
 2. **插件 → 连接器 → 自定义 MCP 服务器**：显示服务器 **公交地铁查询**（`serverName: chelaile`），带与本插件相同的蓝色公交图标。
 
-> `cordis.patch.yml` 的 `args` 指向本机当前目录下的 `server/dist/index.js`。如果移动插件目录，需要同步修改该绝对路径。
+> `cordis.patch.yml` 通过 Loader 表达式从当前 profile 的 `node_modules/dsh-chelaile-transit/server/dist/index.js` 解析服务器入口，不写死本机绝对路径；npm 安装、其他机器或其他 profile 均可直接启动。
 
 ## 配置说明
 

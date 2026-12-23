@@ -1,9 +1,30 @@
 {
   "name": "dsh-chelaile-transit",
-  "version": "1.0.8",
-  "private": true,
+  "version": "1.0.9",
   "description": "Registers the 公交地铁查询 (chelaile) MCP server for DSH with 15 on-demand tools to query bus and metro lines, stops, live vehicles and ETAs, first-stop departure predictions, and transit plans in Chinese cities.",
   "license": "MIT",
+  "author": "Sun-12138",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sun-12138/dsh-chelaile-transit.git"
+  },
+  "homepage": "https://github.com/Sun-12138/dsh-chelaile-transit#readme",
+  "bugs": {
+    "url": "https://github.com/Sun-12138/dsh-chelaile-transit/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-runtime",
+    "mcp",
+    "bus",
+    "metro",
+    "transit",
+    "chelaile",
+    "china",
+    "公交",
+    "地铁"
+  ],
   "type": "module",
   "exports": {
     "./locale/*.json": "./locale/*.json",
@@ -29,7 +50,12 @@
     "test:live": "node tests/live-smoke.mjs"
   },
   "engines": {
+    "node": ">=18",
     "dsh": "^0.3.0-rc.4"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "dsh": {
     "bundle": {
