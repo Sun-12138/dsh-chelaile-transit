@@ -1,6 +1,6 @@
 {
   "name": "dsh-chelaile-transit",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Registers the 公交地铁查询 (chelaile) MCP server for DSH with 15 on-demand tools to query bus and metro lines, stops, live vehicles and ETAs, first-stop departure predictions, and transit plans in Chinese cities.",
   "license": "MIT",
   "author": "Sun-12138",

@@ -16,8 +16,8 @@
 
 - **DSH 版本**：`engines.dsh: ^0.3.0-rc.4`，已在 **0.3.0-rc.4** 实测。
 - **运行环境**：Node.js ≥ 18，可访问车来了上游接口的网络。
-- **npm 安装（推荐）**：公共包名 `dsh-chelaile-transit`。在 DSH 打开 **插件 → 添加插件**，输入包名 `dsh-chelaile-transit`；或在终端运行 `dsh plugin --profile <profile> add dsh-chelaile-transit`。DSH 安装 npm 版本后，后续提升 npm 版本即可参与更新检测/提醒。
-- **从源码安装（开发）**：在 DSH 打开 **插件 → 添加插件 → 本地目录**，选择本目录；当前开发机的 `desktop` profile 仍链接本目录以便修改和测试。
+- **npm 安装（推荐）**：已发布为公共 npm 包 [`dsh-chelaile-transit`](https://www.npmjs.com/package/dsh-chelaile-transit)。在 DSH 打开 **插件 → 添加插件**，输入包名 `dsh-chelaile-transit`；或在终端运行 `dsh plugin --profile <profile> add dsh-chelaile-transit`。DSH 安装 npm 版本后，后续提升 npm 版本即可参与更新检测/提醒。
+- **从源码安装（开发）**：如需修改源码，可在 DSH 打开 **插件 → 添加插件 → 本地目录**，选择本目录。本地目录与 npm 包使用同一个插件 id，切换安装方式前先在插件管理中移除已安装版本，再重新添加。
 - **依赖与密钥**：MCP 服务器与运行依赖 `@modelcontextprotocol/sdk`、`zod` 由 npm/DSH 安装；不需要 `npx` 下载上游 MCP 包，也不需要 API Key 或账号。
 
 启用后可看到两个入口：
