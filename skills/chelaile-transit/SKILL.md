@@ -5,7 +5,7 @@ description: 调用已安装的 DSH 插件“公交地铁查询”（MCP serverN
 
 # 调用“公交地铁查询”插件
 
-本 Skill 是 **MCP 工具调用指南**：数据查询全部由已安装的 DSH 插件“公交地铁查询”提供（内部包名 `dsh-chelaile-transit`，MCP `serverName: chelaile`），不直接访问车来了 HTTP 接口，不运行本地脚本，也不使用 `npx`。若插件或连接器未启用，先告知用户到 **插件 → 连接器 → 自定义 MCP 服务器** 启用“公交地铁查询”，不要用其他方式伪造结果。
+本 Skill 是 **MCP 工具调用指南**：数据查询全部由已安装的 DSH 插件“公交地铁查询”提供（内部包名 `dsh-chelaile-transit`，MCP `serverName: chelaile`），不直接访问车来了 HTTP 接口，不运行本地脚本，也不使用 `npx`。本 Skill 随插件包内置，由插件 Host 半边通过 `ctx.skills.register()` 自动注册，不需要复制到 `~/.dsh/skills`。若插件或连接器未启用，先告知用户到 **插件 → 连接器 → 自定义 MCP 服务器** 启用“公交地铁查询”，不要用其他方式伪造结果。
 
 ## 第一步：按需加载工具
 

@@ -124,9 +124,9 @@ DSH `0.3.0-rc.4` 原生连接器页只渲染 `serverName`、`stdio` 的 `command
 
 ### 4. 配套调用 Skill
 
-仓库内置了调用本插件的 DSH Skill：[skills/chelaile-transit/SKILL.md](skills/chelaile-transit/SKILL.md)。它只编排 `mcp__chelaile__*` 工具（按需加载、选方向、查实时车辆/ETA、解析首站发车预测、换乘规划与回答边界），不直接访问上游接口，也不包含独立脚本。
+插件包内置了调用本插件自身的 DSH Skill：[skills/chelaile-transit/SKILL.md](skills/chelaile-transit/SKILL.md)。Host 入口 `index.js` 注入 `skills` 服务，并在插件启用时通过 `ctx.skills.register()` 将 `chelaile-transit` 注册为内嵌的 `runtime` 技能；技能正文直接从包内文件读取，`resourceBase` 指向包内 `skills/chelaile-transit/`。
 
-将 `skills/chelaile-transit/` 目录复制到 `~/.dsh/skills/chelaile-transit/` 后，DSH 技能目录会出现 `chelaile-transit`。用户询问公交/地铁查询时，Agent 会加载该 Skill 并调用本插件；插件或连接器未启用时，Skill 会提示先启用，而不会伪造数据。
+不需要把 Skill 复制到 `~/.dsh/skills`：安装或启用插件后，`/chelaile-transit` 与模型技能目录会自动出现；卸载/停用插件时 Cordis 清理该注册。Skill 只编排 `mcp__chelaile__*` 工具（按需加载、选方向、查实时车辆/ETA、解析首站发车预测、换乘规划与回答边界），不直接访问上游接口，也不包含独立脚本。
 
 ## 许可证与署名
 

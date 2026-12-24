@@ -1,6 +1,6 @@
 {
   "name": "dsh-chelaile-transit",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Registers the 公交地铁查询 (chelaile) MCP server for DSH with 15 on-demand tools to query bus and metro lines, stops, live vehicles and ETAs, first-stop departure predictions, and transit plans in Chinese cities.",
   "license": "MIT",
   "author": "Sun-12138",
@@ -49,7 +49,7 @@
     "zod": "^3.23.8"
   },
   "scripts": {
-    "test": "node tests/timetable.test.mjs && node tests/transit.test.mjs && node tests/lines.test.mjs && node tests/branding.test.mjs",
+    "test": "node tests/timetable.test.mjs && node tests/transit.test.mjs && node tests/lines.test.mjs && node tests/branding.test.mjs && node tests/skill-embed.test.mjs",
     "test:live": "node tests/live-smoke.mjs"
   },
   "engines": {
