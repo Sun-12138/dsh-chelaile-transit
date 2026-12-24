@@ -46,5 +46,7 @@ function loadBundledSkill() {
 }
 
 export function apply(ctx) {
-  ctx.skills.register(loadBundledSkill());
+  // Own the registration through this plugin's Cordis effect, so disabling,
+  // reloading, or uninstalling the bundle withdraws the runtime skill.
+  ctx.effect(() => ctx.skills.register(loadBundledSkill()));
 }

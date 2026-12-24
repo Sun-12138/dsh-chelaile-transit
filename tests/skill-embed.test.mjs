@@ -9,7 +9,12 @@ const skillFile = path.join(root, "skills", "chelaile-transit", "SKILL.md");
 const markdown = fs.readFileSync(skillFile, "utf8");
 
 let registered;
-apply({ skills: { register(skill) { registered = skill; return () => {}; } } });
+let disposeSkill;
+let cleanup;
+apply({
+  effect(setup) { cleanup = setup(); return cleanup; },
+  skills: { register(skill) { registered = skill; return () => { disposeSkill = true; }; } },
+});
 
 assert.equal(name, "chelaile-transit-branding");
 assert.deepEqual(inject, ["skills"], "host entry declares the skills service dependency");
@@ -24,6 +29,9 @@ assert.ok(!registered.content.startsWith("---"), "frontmatter is stripped from i
 assert.ok(registered.content.includes("由插件 Host 半边通过 `ctx.skills.register()` 自动注册"));
 assert.ok(registered.content.includes("mcp__chelaile__load_tools"));
 assert.equal(markdown.includes(registered.content), true, "registered content comes from the packaged SKILL.md");
+assert.equal(typeof disposeSkill, "undefined", "registration remains active while the plugin effect is mounted");
+cleanup();
+assert.equal(disposeSkill, true, "plugin teardown invokes the skill registration disposer");
 
 // The Node module resolver used by the package exports must expose this entry.
 const imported = await import(pathToFileURL(path.join(root, "index.js")).href + `?t=${Date.now()}`);
